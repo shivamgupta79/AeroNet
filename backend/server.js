@@ -42,7 +42,7 @@ app.get("/health", (_req, res) => res.json({ status: "ok", project: "AeroNet" })
 // ML Service health check proxy
 app.get("/api/predict/health", async (_req, res) => {
   try {
-    const mlResponse = await axios.get(process.env.ML_SERVICE_URL || "http://localhost:8000")
+    const mlResponse = await axios.get(`${process.env.ML_SERVICE_URL || "http://localhost:8000"}/health`)
     res.json({ backend: "ok", ml_service: mlResponse.data })
   } catch {
     res.status(503).json({ backend: "ok", ml_service: "unavailable" })

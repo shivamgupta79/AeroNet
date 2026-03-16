@@ -134,5 +134,10 @@ def model_info():
 # ── Entry point ───────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     port = int(os.environ.get("ML_PORT", 8000))
-    log.info("Starting AeroNet ML Server on port %d", port)
+    log.info("="*50)
+    log.info("AeroNet ML Server")
+    log.info("Port: %d", port)
+    log.info("Health: http://localhost:%d/health", port)
+    log.info("Predict: http://localhost:%d/predict", port)
+    log.info("="*50)
     app.run(host="0.0.0.0", port=port, debug=False)

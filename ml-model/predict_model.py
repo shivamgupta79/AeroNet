@@ -56,10 +56,11 @@ def risk_level(pm25):
 @app.route("/", methods=["GET"])
 def index():
     return jsonify({
-        "service": "AeroNet ML Server",
+        "service": "AeroNet ML Server - OK",
         "status": "running",
         "model_loaded": model is not None,
-        "endpoints": ["/health", "/predict", "/model-info"]
+        "endpoints": ["/health", "/predict", "/model-info"],
+        "message": "ML Server is running correctly on port 8000"
     })
 
 

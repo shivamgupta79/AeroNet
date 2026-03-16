@@ -7,6 +7,7 @@ import {
 import { getLatestNodes, getAlerts } from "../services/api"
 import NodeStatus from "../components/NodeStatus"
 import AlertPanel from "../components/AlertPanel"
+import PollutionAlert from "../components/PollutionAlert"
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend)
 
@@ -74,6 +75,7 @@ function Dashboard() {
   }, [fetchData])
 
   const avgAQI = nodes.length ? Math.round(nodes.reduce((s, n) => s + (n.aqi || 0), 0) / nodes.length) : 0
+  const maxAQI = nodes.length ? Math.max(...nodes.map((n) => n.aqi || 0)) : 0
   const maxPM25 = nodes.length ? Math.max(...nodes.map((n) => n.pm25 || 0)) : 0
   const alertCount = alerts.length
 
@@ -94,6 +96,11 @@ function Dashboard() {
           <div className="stat-value">{maxPM25}</div>
           <div className="stat-unit">µg/m³</div>
         </div>
+        <div className={`stat-card ${maxAQI > 150 ? "danger" : maxAQI > 100 ? "warning" : "good"}`}>
+          <div className="stat-label">Max AQI</div>
+          <div className="stat-value">{maxAQI}</div>
+          <div className="stat-unit">Worst zone</div>
+        </div>
         <div className={`stat-card ${alertCount > 0 ? "danger" : "good"}`}>
           <div className="stat-label">Active Alerts</div>
           <div className="stat-value">{alertCount}</div>
@@ -105,6 +112,10 @@ function Dashboard() {
           <div className="stat-unit">reporting</div>
         </div>
       </div>
+
+      <PollutionAlert aqi={avgAQI} />
+
+      {maxAQI > avgAQI && <PollutionAlert aqi={maxAQI} showRecommendations={false} />}
 
       <AlertPanel alerts={alerts} />
       <NodeStatus nodes={nodes} />

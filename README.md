@@ -218,11 +218,11 @@ GPIO17  -> PMS5003 TX
 
 ## License
 
-This project is for educational purposes.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## Author
 
-**Shivam Gupta** - AeroPulse Campus AI
+**Shivam Gupta** - [shivamgupta79](https://github.com/shivamgupta79) - AeroPulse Campus AI
 
 ## Acknowledgments
 
